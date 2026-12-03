@@ -112,6 +112,7 @@ const NAV = {
     ["learn", "Learn"],
     ["assessment", "Assessment"],
     ["history", "History"],
+    ["ayush", "AYUSH"],
   ],
   ADMIN: [
     ["dashboard", "Dashboard"],
@@ -122,6 +123,7 @@ const NAV = {
     ["questions", "Questions"],
     ["attempts", "Attempts"],
     ["reports", "Reports"],
+    ["ayush", "AYUSH"],
   ],
 };
 // ---------- level / XP pill in the top bar (students only) ----------

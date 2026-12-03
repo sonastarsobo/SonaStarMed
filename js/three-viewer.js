@@ -220,6 +220,23 @@ function disposeCachedGLTF(gltf) {
 
 // Optional: start downloading a model before a viewer needs it (e.g. on the dashboard).
 // Resolves when the file is ready; rejects if it cannot be loaded (callers should .catch()).
+// Loads a model through the shared cache and returns its own copy of the scene, with per-mesh
+// material copies (used by the AYUSH page, which builds its own scene around real anatomy parts).
+export async function loadModelCopy(url) {
+  const entry = loadGLTFCached(url);
+  const gltf = await entry.promise;
+  entry.users++;
+  const root = cloneModelScene(gltf.scene);
+  root.traverse((o) => {
+    if (!o.isMesh) return;
+    o.material = o.material.clone();
+    const m = o.material;
+    if (m.emissive && !m.emissiveMap && m.emissive.r === 1 && m.emissive.g === 1 && m.emissive.b === 1)
+      m.emissive.set(0x000000); // same clean-up as the Learn viewer
+  });
+  return root;
+}
+
 export function preloadModel(url) {
   return loadGLTFCached(url).promise.then(() => undefined);
 }

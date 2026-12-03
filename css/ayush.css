@@ -1,0 +1,1000 @@
+/* AYUSH page (student/ayush.html, admin/ayush.html). Uses the tokens from global.css. */
+.ay-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+.ay-head h1 {
+  margin: 4px 0 2px;
+}
+.ay-head p {
+  margin: 0;
+}
+.ay-eyebrow {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: var(--grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ---------- header bar: sliders / patterns ---------- */
+.ay-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  padding: 12px 16px;
+  margin-bottom: 14px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+}
+.ay-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  flex: 1;
+}
+.ay-chip {
+  font: inherit;
+  font-size: 13px;
+  color: var(--ink-2);
+  background: var(--card-2);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+.ay-chip small {
+  color: var(--muted);
+  font-family: var(--mono);
+  margin-left: 4px;
+}
+.ay-chip[aria-pressed="true"] {
+  color: var(--ink);
+  border-color: var(--brand);
+  background: var(--brand-soft);
+}
+.ay-slider {
+  flex: 1;
+  min-width: 260px;
+}
+.ay-slider input[type="range"] {
+  width: 100%;
+  margin: 4px 0;
+}
+.ay-slider.dosha input[type="range"] {
+  accent-color: #ffffff;
+  height: 8px;
+  border-radius: 999px;
+  -webkit-appearance: none;
+  appearance: none;
+  background: linear-gradient(90deg, #9b8cff, #ff6a2b 50%, #59c7b0);
+}
+.ay-slider.dosha input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fff;
+  border: 3px solid var(--bg);
+  box-shadow: 0 0 0 2px #fff;
+  cursor: grab;
+}
+.ay-slider.dosha input[type="range"]::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  border: 3px solid var(--bg);
+  cursor: grab;
+}
+.ay-sl-lab {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 700;
+  font-size: 14px;
+}
+.ay-sl-lab.sub {
+  font-weight: 400;
+  font-size: 12px;
+  color: var(--muted);
+}
+.ay-seg {
+  display: inline-flex;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.ay-seg button {
+  font: inherit;
+  font-size: 13px;
+  padding: 6px 14px;
+  background: none;
+  border: 0;
+  color: var(--ink-2);
+  cursor: pointer;
+}
+.ay-seg button[aria-pressed="true"] {
+  background: var(--brand-soft);
+  color: var(--ink);
+}
+.ay-steps {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+}
+.ay-steps button {
+  font: inherit;
+  font-size: 12px;
+  color: var(--muted);
+  background: none;
+  border: 0;
+  border-top: 2px solid var(--line-strong);
+  padding: 6px 2px 0;
+  cursor: pointer;
+  text-align: center;
+}
+.ay-steps button b {
+  display: block;
+  font-family: var(--mono);
+  font-size: 11px;
+}
+.ay-steps button[aria-current="true"] {
+  color: var(--ink);
+  border-top-color: var(--brand);
+}
+
+/* ---------- stage + panel ---------- */
+.ay-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 16px;
+  align-items: start;
+}
+.ay-stage {
+  position: relative;
+  height: min(74vh, 760px);
+  min-height: 420px;
+  border-radius: var(--r);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background:
+    radial-gradient(60% 50% at 50% 45%, rgba(111, 162, 255, 0.12), transparent 70%),
+    linear-gradient(180deg, #14141a, #0c0c10);
+}
+.ay-stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+.ay-tip {
+  position: absolute;
+  right: 14px;
+  bottom: 10px;
+  font-size: 12px;
+  color: var(--muted);
+  pointer-events: none;
+}
+.ay-hud {
+  position: absolute;
+  left: 14px;
+  top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 260px;
+}
+.ay-hud > * {
+  background: rgba(16, 16, 20, 0.72);
+  backdrop-filter: blur(6px);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 10px 12px;
+}
+.ay-breath {
+  position: relative;
+  width: 140px;
+  height: 140px;
+  padding: 8px !important;
+}
+.ay-breath svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+.ay-breath circle {
+  fill: none;
+  stroke-width: 8;
+}
+.ay-breath .trk {
+  stroke: rgba(255, 255, 255, 0.08);
+}
+.ay-breath .val {
+  stroke: var(--brand);
+  stroke-linecap: round;
+  stroke-dasharray: 327;
+  stroke-dashoffset: 327;
+  transition: stroke 0.4s;
+}
+.ay-ph {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.2;
+}
+.ay-ph b {
+  font-size: 16px;
+}
+.ay-ph span {
+  font-size: 11px;
+  color: var(--muted);
+}
+.ay-ph em {
+  font-style: normal;
+  font-family: var(--mono);
+  font-size: 22px;
+  font-weight: 700;
+}
+.ay-stats {
+  display: flex;
+  gap: 16px;
+}
+.ay-stats span {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+}
+.ay-stats b {
+  font-family: var(--mono);
+  font-size: 18px;
+}
+.ay-dots {
+  display: flex;
+  gap: 8px;
+}
+.ay-dots i {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--c);
+  opacity: 0.22;
+  transition:
+    opacity 0.3s,
+    box-shadow 0.3s;
+}
+.ay-dots i.on {
+  opacity: 1;
+  box-shadow: 0 0 10px var(--c);
+}
+.ay-game p {
+  font-size: 12px;
+  color: var(--ink-2);
+  margin: 8px 0 0;
+}
+.ay-sync {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.ay-sync span {
+  font-size: 12px;
+  color: var(--muted);
+}
+.ay-sync b {
+  font-family: var(--mono);
+  font-size: 22px;
+}
+.ay-sync small {
+  color: var(--muted);
+  margin-left: auto;
+}
+.ay-hold {
+  width: 100%;
+  margin-top: 8px;
+  padding: 14px 10px;
+  font: inherit;
+  font-weight: 600;
+  color: var(--ink);
+  background: var(--card-3);
+  border: 2px solid var(--line-strong);
+  border-radius: 12px;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+.ay-hold.down {
+  background: var(--brand-soft);
+}
+.ay-hold.ok {
+  border-color: var(--ok);
+}
+.ay-hold.bad {
+  border-color: var(--err);
+}
+.ay-big {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+.ay-big span {
+  font-size: 12px;
+  color: var(--muted);
+  font-family: var(--mono);
+}
+.ay-big b {
+  font-family: var(--display);
+  font-size: 24px;
+}
+.ay-big small {
+  color: var(--ink-2);
+}
+
+.ay-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.ay-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  padding: 14px 16px;
+}
+.ay-card h3 {
+  margin: 0 0 6px;
+  font-size: 16px;
+}
+.ay-card p {
+  margin: 6px 0;
+}
+.ay-card.game {
+  border-color: rgba(38, 187, 255, 0.35);
+}
+.ay-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.ay-list li {
+  display: flex;
+  gap: 10px;
+  padding: 7px 6px;
+  border-radius: 8px;
+  transition: background 0.3s;
+}
+.ay-list li > i {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  margin-top: 5px;
+  border-radius: 50%;
+  background: var(--c);
+}
+.ay-list li small {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.4;
+}
+.ay-list li.on {
+  background: rgba(255, 255, 255, 0.05);
+}
+.ay-list li.on > i {
+  box-shadow: 0 0 8px var(--c);
+}
+.ay-list.pick li {
+  cursor: pointer;
+}
+.ay-list.pick li:hover,
+.ay-list.pick li.sel {
+  background: rgba(255, 255, 255, 0.06);
+}
+.ay-list.pick li.sel {
+  outline: 1px solid var(--line-strong);
+}
+.ay-meter {
+  display: grid;
+  grid-template-columns: 120px 1fr 32px;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  margin: 6px 0;
+}
+.ay-meter i {
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+  overflow: hidden;
+}
+.ay-meter i b {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+}
+.ay-meter em {
+  font-style: normal;
+  font-family: var(--mono);
+  color: var(--muted);
+  text-align: right;
+}
+.ay-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.ay-tags span {
+  font-size: 12px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--card-2);
+  border: 1px solid var(--line);
+}
+.ay-opts {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 10px 0;
+}
+.ay-opts .btn {
+  text-align: left;
+  white-space: normal;
+}
+.ay-opts.five {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.ay-opts .right {
+  border-color: var(--ok) !important;
+  color: var(--ok);
+}
+.ay-opts .wrong {
+  border-color: var(--err) !important;
+  color: var(--err);
+}
+.ay-q {
+  font-size: 15px;
+  font-style: italic;
+}
+.ay-result {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 6px 0 10px;
+}
+.ay-result b {
+  font-family: var(--mono);
+  font-size: 32px;
+}
+.ay-result span {
+  color: var(--ok);
+}
+.ay-note {
+  margin: 14px 0 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+kbd {
+  font-family: var(--mono);
+  font-size: 11px;
+  padding: 1px 6px;
+  border: 1px solid var(--line-strong);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  background: var(--card-2);
+}
+
+@media (max-width: 980px) {
+  .ay-grid {
+    grid-template-columns: 1fr;
+  }
+  .ay-stage {
+    height: 62vh;
+    min-height: 360px;
+  }
+}
+@media (max-width: 640px) {
+  .ay-hud {
+    left: 8px;
+    top: 8px;
+    max-width: 200px;
+  }
+  .ay-breath {
+    width: 110px;
+    height: 110px;
+  }
+  .ay-steps button {
+    font-size: 10px;
+  }
+  .ay-meter {
+    grid-template-columns: 96px 1fr 28px;
+  }
+}
+
+/* ---------- Learn / Interactive layout ---------- */
+.ay-topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  width: 100%;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+.ay-topics button {
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+  background: none;
+  border: 0;
+  border-radius: 8px;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+.ay-topics button[aria-selected="true"] {
+  color: var(--ink);
+  background: var(--card-3);
+}
+.ay-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  width: 100%;
+}
+.ay-gname {
+  font-family: var(--display);
+  font-size: 16px;
+}
+.ay-status {
+  position: absolute;
+  left: 14px;
+  bottom: 10px;
+  max-width: 70%;
+  font-size: 12px;
+  color: var(--ink-2);
+  background: rgba(16, 16, 20, 0.72);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 4px 12px;
+}
+.ay-games {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.ay-pick.sel {
+  border-color: rgba(38, 187, 255, 0.45);
+}
+.ay-link {
+  color: var(--ink);
+  border-left: 3px solid var(--brand-2);
+  padding-left: 10px;
+}
+
+/* hidden attribute must win over display rules */
+.ay-grid[hidden],
+#ayPage[hidden],
+.ay-xray[hidden] {
+  display: none;
+}
+
+/* ---------- Interactive hub ---------- */
+.ay-hub-h {
+  font-size: 20px;
+  margin: 8px 0 4px;
+}
+#ayPage .ay-games {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 12px;
+  margin: 12px 0 22px;
+}
+#ayPage .ay-games .ay-card {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+#ayPage .ay-games .row {
+  margin-top: auto;
+}
+.ay-card.explore {
+  position: relative;
+  background:
+    radial-gradient(80% 80% at 100% 0%, rgba(111, 162, 255, 0.14), transparent 60%),
+    var(--card);
+}
+.ay-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  font: 600 11px var(--mono);
+  color: var(--brand);
+  border: 1px solid rgba(38, 187, 255, 0.4);
+  border-radius: 999px;
+  padding: 2px 8px;
+}
+
+/* ---------- X-ray slider (3D explorers) ---------- */
+.ay-xray {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  grid-template-columns: auto auto;
+  grid-template-rows: auto 1fr;
+  gap: 8px 6px;
+  padding: 10px 10px 12px;
+  background: rgba(16, 16, 20, 0.72);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  backdrop-filter: blur(6px);
+}
+.ay-xray-t {
+  grid-column: 1 / -1;
+  font: 600 11px var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--brand);
+  text-align: center;
+}
+.ay-xray input[type="range"] {
+  writing-mode: vertical-lr;
+  direction: rtl;
+  width: 22px;
+  height: 200px;
+  margin: 0;
+  accent-color: var(--brand);
+  cursor: ns-resize;
+}
+.ay-xray-s {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 200px;
+}
+.ay-xray-s li {
+  font-size: 11px;
+  color: var(--muted);
+  cursor: pointer;
+  line-height: 1;
+}
+.ay-xray-s li.on {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* ---------- Learn: illustrated reading ---------- */
+.ay-learn {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.ay-sec {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: 24px;
+  align-items: center;
+  padding: 22px 24px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+}
+.ay-sec.wide {
+  display: block;
+}
+.ay-sec h2 {
+  font-size: 22px;
+  margin: 0 0 10px;
+}
+.ay-sec p {
+  color: var(--ink-2);
+  line-height: 1.6;
+  margin: 0 0 10px;
+}
+.ay-sec .btn {
+  margin-top: 6px;
+}
+.ay-figure {
+  margin: 0;
+  padding: 14px;
+  background:
+    radial-gradient(70% 60% at 50% 40%, rgba(111, 162, 255, 0.1), transparent 70%),
+    #0f0f14;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+}
+.ay-figure figcaption {
+  font-size: 12px;
+  color: var(--muted);
+  text-align: center;
+  margin-top: 8px;
+}
+.ay-dl,
+.ay-ol {
+  margin: 4px 0 12px;
+  padding: 0;
+}
+.ay-dl {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.ay-dl li {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+.ay-dl li > i {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  margin-top: 5px;
+  border-radius: 50%;
+  background: var(--c);
+  box-shadow: 0 0 10px var(--c);
+}
+.ay-dl small,
+.ay-ol small {
+  display: block;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+.ay-ol {
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.ay-flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 4px 0 12px;
+}
+.ay-flow span {
+  font-size: 12.5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(38, 187, 255, 0.12);
+  border: 1px solid rgba(38, 187, 255, 0.35);
+}
+.ay-flow i {
+  font-style: normal;
+  color: var(--muted);
+}
+.ay-table-wrap {
+  overflow-x: auto;
+}
+.ay-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+.ay-table th,
+.ay-table td {
+  text-align: left;
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+.ay-table tbody th {
+  color: var(--muted);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.ay-mini {
+  display: block;
+  height: 8px;
+  min-width: 90px;
+  background: var(--card-3);
+  border-radius: 99px;
+  overflow: hidden;
+}
+.ay-mini b {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+}
+@media (max-width: 900px) {
+  .ay-sec {
+    grid-template-columns: 1fr;
+    padding: 18px 16px;
+  }
+}
+@media (max-width: 640px) {
+  .ay-xray input[type="range"],
+  .ay-xray-s {
+    height: 140px;
+  }
+}
+
+/* Learn pictures (photos and labelled diagrams) */
+.ay-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 520px;
+  object-fit: contain;
+  border-radius: 8px;
+}
+.ay-photo.light img {
+  background: #fff; /* labelled diagrams are drawn for a white page */
+  padding: 8px;
+}
+.ay-photo.tall img {
+  max-height: 480px;
+  width: auto;
+  margin: 0 auto;
+}
+.ay-photo figcaption small {
+  display: block;
+  margin-top: 4px;
+  font-size: 11px;
+  opacity: 0.8;
+}
+.ay-photo figcaption a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+/* ---------- Hormone Control Simulator ---------- */
+.h-bar {
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: space-between;
+}
+.h-sims {
+  flex-wrap: wrap;
+}
+.ay-chip[aria-pressed="true"] {
+  border-color: var(--brand-2);
+  color: var(--ink);
+  background: var(--brand-soft);
+}
+.ay-chips.small .ay-chip {
+  font-size: 12px;
+  padding: 4px 10px;
+}
+.ay-seg.wrap {
+  display: flex;
+  flex-wrap: wrap;
+  border-radius: 12px;
+}
+.ay-seg.wrap button {
+  flex: 1 1 auto;
+}
+.ay-hud .h-big b {
+  font-variant-numeric: tabular-nums;
+}
+.ay-hud .h-chart {
+  width: 280px;
+  padding: 8px;
+}
+.h-chart canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.h-keys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin-top: 6px;
+  font-size: 11px;
+  color: var(--ink-2);
+}
+.h-keys i,
+.h-flows li > i {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--c);
+  margin-right: 5px;
+}
+.h-ctls {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.h-ctl {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.h-ctl .h-l {
+  font-size: 12px;
+  color: var(--muted);
+}
+.h-ctl .h-l b {
+  color: var(--ink);
+  font-weight: 600;
+  margin-left: 4px;
+}
+.h-ctl input[type="range"] {
+  width: 100%;
+  accent-color: var(--brand-2);
+}
+.h-resp h3 {
+  margin: 4px 0 6px;
+  color: var(--brand-2);
+}
+.h-flows li {
+  align-items: center;
+}
+.h-flows li > div {
+  flex: 1;
+}
+.h-rate {
+  flex: none;
+  width: 60px;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--line);
+  overflow: hidden;
+}
+.h-rate b {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--brand-2);
+  transition: width 0.2s;
+}
+.h-note {
+  margin: 4px 2px 0;
+}
+/* organ name tags over the 3D view */
+.ay-labels {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.h-lab {
+  position: absolute;
+  left: 0;
+  top: 0;
+  margin: -26px 0 0 8px;
+  font-size: 11px;
+  white-space: nowrap;
+  color: var(--ink-2);
+  background: rgba(16, 16, 20, 0.6);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 2px 8px;
+  transition: color 0.3s, border-color 0.3s;
+}
+.h-lab.on {
+  color: #fff;
+  border-color: var(--brand-2);
+}
+.h-lab[hidden] {
+  display: none;
+}
+@media (max-width: 640px) {
+  .ay-hud .h-chart {
+    width: 200px;
+  }
+  .h-lab {
+    font-size: 10px;
+  }
+}
