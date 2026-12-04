@@ -472,7 +472,7 @@ export class QuestionView {
     if (tok !== this.tok) return;
     sc.setStatus(
       failed.length
-        ? `Could not load the 3D model (${failed.join(", ")}). Check the model path in Admin > Models.`
+        ? `Could not load the 3D model (${failed.join(", ")}).`
         : "",
     );
     sc.show(sys);

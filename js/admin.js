@@ -28,7 +28,6 @@ import {
   IS3D,
   itemsFromObjects,
 } from "./assessment.js";
-import { getModelUrl } from "./anatomy.js";
 import {
   studentDetail,
   quizReport,
@@ -466,7 +465,7 @@ async function anatomy() {
   );
   const qp = new URLSearchParams(location.search);
   $("root").innerHTML =
-    `<h1>Anatomy content</h1><p class="muted">Edit the teaching text shown in Learn Mode and record medical review. Models are managed under <a href="models.html">Models</a>.</p>
+    `<h1>Anatomy content</h1><p class="muted">Edit the teaching text shown in Learn Mode and record medical review.</p>
     <div class="filters"><select id="aSys">${systems.map((s) => opt(s.id, s.name)).join("")}</select><input id="aText" type="search" placeholder="Search structures...">
       <select id="aRev"><option value="">Any review status</option>${["PENDING", "APPROVED", "REJECTED"].map((r) => opt(r, titleCase(r), r === qp.get("review"))).join("")}</select>
       <button class="btn secondary" id="aAdd">+ Add structure</button></div>
@@ -630,207 +629,6 @@ async function anatomy() {
   };
   if (qp.get("review")) $("aRev").value = qp.get("review");
   await load();
-}
-
-// ======================================================================
-// MODELS (Storage + which file each system uses)
-// ======================================================================
-async function models() {
-  const [systems, structs] = await Promise.all([
-    db(
-      supabase.from("anatomy_systems").select("id,name").order("display_order"),
-    ),
-    db(
-      supabase
-        .from("anatomy_structures")
-        .select("system_id,model_file_path,model_object_id")
-        .limit(10000),
-    ),
-  ]);
-  const per = new Map(
-    systems.map((s) => [s.id, { paths: new Map(), total: 0, withObj: 0 }]),
-  );
-  structs.forEach((r) => {
-    const e = per.get(r.system_id);
-    if (!e) return;
-    e.total++;
-    if (r.model_object_id) e.withObj++;
-    const k = r.model_file_path || "";
-    e.paths.set(k, (e.paths.get(k) || 0) + 1);
-  });
-  $("root").innerHTML = `<h1>3D models</h1>
-    <section class="card"><h2>Model file used by each system</h2><p class="muted small">Learn and Assessment load <code>anatomy-models/&lt;path&gt;</code> for every structure row of a system. Use <b>Test</b> to check the file really opens.</p>
-      <div class="tblwrap"><table class="tbl"><thead><tr><th>System</th><th>Structures</th><th>Current path(s)</th><th>Set new path for the whole system</th><th></th></tr></thead><tbody>
-      ${systems
-        .map((s) => {
-          const e = per.get(s.id),
-            cur = [...e.paths].filter(([k]) => k).sort((a, b) => b[1] - a[1]);
-          return `<tr><td><b>${esc(s.name)}</b></td><td>${e.total} <span class="muted small">(${e.withObj} with 3D object)</span></td>
-        <td class="small">${cur.map(([k, n]) => `<code>${esc(k)}</code> &times;${n} <button class="btn link" data-test="${esc(k)}">Test</button>`).join("<br>") || '<span class="muted">none</span>'}${e.paths.has("") ? `<br><span class="muted">${e.paths.get("")} without path</span>` : ""}</td>
-        <td><input data-path="${s.id}" placeholder="folder/file.glb" value="${esc(cur[0]?.[0] || "")}"></td><td class="nowrap"><button class="btn small" data-apply="${s.id}">Apply</button> <button class="btn small secondary" data-clear="${s.id}">Clear</button></td></tr>`;
-        })
-        .join("")}</tbody></table></div>
-      <p class="small muted" id="testOut"></p></section>
-    <section class="card"><h2>Upload a model</h2><div class="row"><input id="upFolder" placeholder="folder (e.g. Nervous)" style="max-width:220px"><input id="upFile" type="file" accept=".glb,.gltf,.bin" style="max-width:340px"><button class="btn" id="upBtn">Upload</button></div>
-      <p class="hint">Use a single <b>.glb</b> file. A <code>.gltf</code> needs its <code>.bin</code> next to it; a GLB does not.</p>
-      <p class="hint">Replacing a model? Upload it under a new name (e.g. <code>skeleton-v2.glb</code>) and Apply that path. Overwriting the same name can keep serving the old file from the CDN and browsers for a while.</p></section>
-    <section class="card"><h2>Storage browser</h2><div class="row"><button class="btn secondary small" id="stRoot">Root</button><span id="stPath" class="muted"></span></div><div class="tblwrap"><table class="tbl"><thead><tr><th>Name</th><th>Size</th><th></th></tr></thead><tbody id="stRows"></tbody></table></div></section>`;
-  const bucket = supabase.storage.from("anatomy-models");
-  const test = async (path) => {
-    $("testOut").textContent = `Testing ${path}...`;
-    try {
-      const r = await fetch(getModelUrl(path), { method: "HEAD" });
-      $("testOut").innerHTML = r.ok
-        ? `<b style="color:var(--ok)">OK</b> ${esc(path)} (${r.status}, ${r.headers.get("content-length") ? (r.headers.get("content-length") / 1048576).toFixed(1) + " MB" : "size unknown"})${/\.gltf$/i.test(path) ? " &mdash; .gltf also needs its .bin file" : ""}`
-        : `<b style="color:var(--err)">Failed (${r.status})</b> ${esc(path)}: the file does not exist at that exact path (names are case-sensitive).`;
-    } catch (e) {
-      $("testOut").textContent = "Network error: " + e.message;
-    }
-  };
-  document
-    .querySelectorAll("[data-test]")
-    .forEach((b) => (b.onclick = () => test(b.dataset.test)));
-  document.querySelectorAll("[data-apply]").forEach(
-    (b) =>
-      (b.onclick = async () => {
-        const path = document
-          .querySelector(`[data-path="${b.dataset.apply}"]`)
-          .value.trim();
-        if (!path) return toast("Enter a path", "error");
-        if (
-          !(await confirmBox(
-            `Point every structure of this system at <code>${esc(path)}</code>?`,
-            { ok: "Apply" },
-          ))
-        )
-          return;
-        try {
-          await db(
-            supabase
-              .from("anatomy_structures")
-              .update({ model_file_path: path })
-              .eq("system_id", b.dataset.apply),
-          );
-          toast("Updated", "success");
-          models();
-        } catch (e) {
-          toast(e.message, "error");
-        }
-      }),
-  );
-  document.querySelectorAll("[data-clear]").forEach(
-    (b) =>
-      (b.onclick = async () => {
-        if (
-          !(await confirmBox(
-            "Remove the model path from this system? Learn will show no 3D model for it.",
-            { ok: "Clear" },
-          ))
-        )
-          return;
-        try {
-          await db(
-            supabase
-              .from("anatomy_structures")
-              .update({ model_file_path: null })
-              .eq("system_id", b.dataset.clear),
-          );
-          toast("Cleared", "success");
-          models();
-        } catch (e) {
-          toast(e.message, "error");
-        }
-      }),
-  );
-  $("upBtn").onclick = async () => {
-    const f = $("upFile").files[0];
-    if (!f) return toast("Choose a file", "error");
-    const folder = $("upFolder")
-      .value.trim()
-      .replace(/^\/+|\/+$/g, "");
-    $("upBtn").disabled = true;
-    try {
-      const path = (folder ? folder + "/" : "") + f.name;
-      const { error } = await bucket.upload(path, f, {
-        upsert: true,
-        cacheControl: "86400", // browsers keep it a day (default is 1 hour); new versions should use a new file name
-        contentType: f.name.endsWith(".glb") ? "model/gltf-binary" : undefined,
-      });
-      if (error) throw error;
-      toast("Uploaded " + path, "success");
-      browse(folder);
-    } catch (e) {
-      toast(e.message, "error");
-    } finally {
-      $("upBtn").disabled = false;
-    }
-  };
-  async function browse(path = "") {
-    $("stPath").textContent = "/" + path;
-    const { data, error } = await bucket.list(path, {
-      limit: 200,
-      sortBy: { column: "name", order: "asc" },
-    });
-    if (error) {
-      $("stRows").innerHTML =
-        `<tr><td colspan="3" class="msg error">${esc(error.message)}</td></tr>`;
-      return;
-    }
-    $("stRows").innerHTML =
-      (path
-        ? `<tr><td><a href="#" data-dir="${esc(path.split("/").slice(0, -1).join("/"))}">&larr; up</a></td><td></td><td></td></tr>`
-        : "") +
-        data
-          .filter((o) => o.name !== ".emptyFolderPlaceholder")
-          .map((o) => {
-            const isDir = !o.id,
-              full = (path ? path + "/" : "") + o.name;
-            return `<tr><td>${isDir ? `<a href="#" data-dir="${esc(full)}">&#128193; ${esc(o.name)}</a>` : esc(o.name)}</td><td>${isDir ? "" : ((o.metadata?.size || 0) / 1048576).toFixed(2) + " MB"}</td>
-        <td class="nowrap">${isDir ? "" : `<button class="btn small secondary" data-use="${esc(full)}">Copy path</button> <button class="btn small secondary" data-test="${esc(full)}">Test</button> <button class="btn small danger" data-rm="${esc(full)}">Delete</button>`}</td></tr>`;
-          })
-          .join("") || '<tr><td colspan="3" class="empty">Empty.</td></tr>';
-    $("stRows")
-      .querySelectorAll("[data-dir]")
-      .forEach(
-        (a) =>
-          (a.onclick = (e) => {
-            e.preventDefault();
-            browse(a.dataset.dir);
-          }),
-      );
-    $("stRows")
-      .querySelectorAll("[data-test]")
-      .forEach((b) => (b.onclick = () => test(b.dataset.test)));
-    $("stRows")
-      .querySelectorAll("[data-use]")
-      .forEach(
-        (b) =>
-          (b.onclick = () => {
-            navigator.clipboard?.writeText(b.dataset.use);
-            toast("Copied: " + b.dataset.use);
-          }),
-      );
-    $("stRows")
-      .querySelectorAll("[data-rm]")
-      .forEach(
-        (b) =>
-          (b.onclick = async () => {
-            if (
-              !(await confirmBox(
-                `Delete <code>${esc(b.dataset.rm)}</code>? Systems using it will stop loading.`,
-                { ok: "Delete" },
-              ))
-            )
-              return;
-            const { error } = await bucket.remove([b.dataset.rm]);
-            error
-              ? toast(error.message, "error")
-              : (toast("Deleted", "success"), browse(path));
-          }),
-      );
-  }
-  $("stRoot").onclick = () => browse("");
-  browse("");
 }
 
 // ======================================================================
@@ -1926,7 +1724,7 @@ async function questions() {
       sc.setStatus(
         visible.size
           ? "Loading 3D model..."
-          : "No 3D model available. Upload one in Models.",
+          : "No 3D model available for this system.",
       );
       const failed = await sc.ensure([...visible]);
       sc.setStatus(
@@ -1934,7 +1732,7 @@ async function questions() {
           ? `Could not load: ${failed.join(", ")}`
           : visible.size
             ? ""
-            : "No 3D model available. Upload one in Models.",
+            : "No 3D model available for this system.",
       );
       sc.show([...visible]);
     }
@@ -2433,7 +2231,6 @@ const PAGES = {
   dashboard,
   users,
   anatomy,
-  models,
   quizzes,
   questions,
   attempts,

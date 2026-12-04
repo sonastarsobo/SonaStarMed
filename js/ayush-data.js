@@ -58,18 +58,6 @@ export const AGNI_METRICS = [
   { key: "mass", label: "Body mass", v: 22, p: 55, k: 90 },
 ];
 
-// Prakriti self-check. Answers are [vata, pitta, kapha].
-export const PRAKRITI_QUIZ = [
-  { q: "Body frame", a: ["Thin, light, hard to gain weight", "Medium, muscular", "Broad, solid, gains weight easily"] },
-  { q: "Skin", a: ["Dry, cool, rough", "Warm, oily, reddens easily", "Thick, smooth, cool and moist"] },
-  { q: "Appetite", a: ["Irregular, sometimes I forget to eat", "Strong; irritable if I miss a meal", "Steady but low; I can skip meals easily"] },
-  { q: "Digestion", a: ["Variable, with gas or bloating", "Fast, sometimes acidity", "Slow, heavy after meals"] },
-  { q: "Body temperature", a: ["I feel cold easily", "I feel hot easily", "I dislike cold and damp"] },
-  { q: "Sleep", a: ["Light, often interrupted", "Moderate and sound", "Deep and long, hard to wake"] },
-  { q: "Under stress I become", a: ["Anxious and worried", "Irritable and critical", "Withdrawn and stubborn"] },
-  { q: "Energy and pace", a: ["Quick bursts, tire fast", "Focused and intense", "Slow, steady, great stamina"] },
-];
-
 // ---------- Pancha Kosha (Taittiriya Upanishad) ----------
 export const KOSHAS = [
   {
@@ -153,14 +141,12 @@ export const ROLE_NOTES = {
 // Interactive tab: 3D explorers (free exploration with an X-ray slider) and games
 export const EXPLORERS = [
   { key: "x-pranayama", name: "Breath & chakras", topic: "pranayama", text: "Real lungs, ribs and diaphragm breathe with the pattern you pick while the chakras light up along the spine." },
-  { key: "x-dosha", name: "Dosha body", topic: "dosha", text: "Slide from Vata through Pitta to Kapha and watch the body and the digestive fire change." },
   { key: "x-kosha", name: "Pancha Kosha", topic: "kosha", text: "Move through the five sheaths: body, vayus, senses, intellect and bliss." },
 ];
 
 export const GAMES = [
   { key: "sync", name: "Breath Sync", topic: "pranayama", text: "Hold Space while breathing in and holding; let go to breathe out. Match the guide for 4 breaths." },
   { key: "locator", name: "Chakra Locator", topic: "locator", text: "Click the body where each chakra sits. Points for every centimetre you get close." },
-  { key: "prakriti", name: "Prakriti self-check", topic: "dosha", text: "Eight questions about your body and habits. The body morphs to your result." },
   { key: "sheath", name: "Which sheath?", topic: "kosha", text: "Read a statement and pick the kosha it describes. The body moves to the right layer." },
   { key: "hormone", name: "Hormone Control Simulator", topic: "hormone", text: "Change a meal, a gland's activity, calcium, stress, temperature or food, and watch real glands respond and hormones travel through the body. Then predict the outcomes." },
 ];

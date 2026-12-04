@@ -89,7 +89,6 @@ function dosha() {
         Everyone has all three; their natural balance at birth is your <b>prakriti</b> (constitution).
         The body types are often compared with the Western somatotypes:</p>
       <ul class="ay-dl">${keys.map((k) => `<li><i style="--c:${DOSHAS[k].color}"></i><div><b style="color:${DOSHAS[k].color}">${esc(DOSHAS[k].name)}</b> <span class="muted">${esc(DOSHAS[k].elements)}</span><small>${esc(DOSHAS[k].body)}</small></div></li>`).join("")}</ul>
-      ${open3d("x-dosha", "Morph the body in 3D")}
     </div>
     ${photo("somatotypes.jpg", "Three male figures side by side: a slim ectomorph, a muscular mesomorph and a broad endomorph",
       "Ectomorph (thin, like Vata), mesomorph (muscular, like Pitta) and endomorph (broad, like Kapha). Labels in French.",

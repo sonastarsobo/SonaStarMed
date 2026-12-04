@@ -79,7 +79,6 @@ function roleOfName(n, system) {
 // Which roles each AYUSH scene needs
 export const NEEDS = {
   pranayama: ["skeleton", "ribs", "vertebrae", "skull", "lungs", "airway", "diaphragm", "eye"],
-  dosha: ["skeleton", "vertebrae", "stomach", "skin"],
   // X-ray slider in the 3D explorers: muscle, bone and the organs (whole brain included)
   xray: ["skeleton", "muscles", "skin", "lungs", "airway", "diaphragm", "stomach", "brain", "thalamus", "limbic", "spinalCord"],
   // Hormone Control Simulator: glands, the organs they act on, and the skin (sweat)
@@ -584,8 +583,11 @@ export function createAnatomySource({ onStatus = () => {}, api = {} } = {}) {
       if (fore.length) {
         const b = union(fore);
         out["wrist" + k] = new THREE.Vector3((b.min.x + b.max.x) / 2, b.min.y + 0.01, (b.min.z + b.max.z) / 2);
-        const hand = side(named(/carp|metacarp|phalan.*(hand|finger|thumb)|(finger|thumb|hand).*phalan|scaphoid|lunate|triquetr|pisiform|trapezi|capitate|hamate/), k);
-        const hb = hand.length ? union(hand) : null;
+        const hand = side(named(/carp|metacarp|phalan.*(hand|finger|thumb)|(finger|thumb|hand).*phalan|scaphoid|lunate|triquetr|pisiform|trapezi|capitate|hamate/), k)
+          .filter((x) => !/foot|\btoe|hallu/.test(x.n) && x.c.distanceTo(out["wrist" + k]) < 0.3); // toes are often named "finger of foot"
+        // the palm: middle of the 2nd-4th metacarpals (a box around the whole hand is pulled forward by the thumb)
+        const palm = hand.filter((x) => /metacarp/.test(x.n) && /second|third|fourth|2|3|4|ii|iv/.test(x.n));
+        const hb = palm.length ? union(palm) : hand.length ? union(hand) : null;
         out["hand" + k] = hb ? hb.getCenter(new THREE.Vector3()) : out["wrist" + k].clone().add(new THREE.Vector3(0, -0.07, 0));
       }
       const fem = side(named(/femur|femoral head|thigh bone/), k);

@@ -118,7 +118,6 @@ const NAV = {
     ["dashboard", "Dashboard"],
     ["users", "Users"],
     ["anatomy", "Anatomy"],
-    ["models", "Models"],
     ["quizzes", "Quizzes"],
     ["questions", "Questions"],
     ["attempts", "Attempts"],

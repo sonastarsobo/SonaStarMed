@@ -1,7 +1,7 @@
 // AYUSH page: two tabs.
 //   Learn       - reading only: illustrations and text (js/ayush-learn.js).
-//   Interactive - 3D explorers (Breath & chakras, Dosha body, Pancha Kosha) with an X-ray slider and
-//                 click-to-inspect real structures, plus games: Breath Sync, Chakra Locator, Prakriti, Which sheath?
+//   Interactive - 3D explorers (Breath & chakras, Pancha Kosha) with an X-ray slider and
+//                 click-to-inspect real structures, plus games: Breath Sync, Chakra Locator, Which sheath?
 //                 and the Hormone Control Simulator (js/ayush-hormone-ui.js).
 // Real anatomy (the school's own models) is loaded per topic by js/ayush-anatomy.js and handed to
 // the 3D scene (js/ayush-scene.js); anything missing keeps a built-in stand-in shape.
@@ -14,7 +14,7 @@ import { contentFor } from "./anatomy-content.js";
 import { renderLearn, LEARN_TOPICS } from "./ayush-learn.js";
 import { createHormoneUI } from "./ayush-hormone-ui.js";
 import {
-  CHAKRAS, PATTERNS, PHASES, DOSHAS, AGNI_METRICS, PRAKRITI_QUIZ, KOSHAS, VAYUS, SENSES, KOSHA_QUIZ, ROLE_NOTES, GAMES, EXPLORERS,
+  CHAKRAS, PATTERNS, PHASES, KOSHAS, VAYUS, SENSES, KOSHA_QUIZ, ROLE_NOTES, GAMES, EXPLORERS,
 } from "./ayush-data.js";
 
 const store = {
@@ -33,14 +33,7 @@ const store = {
 };
 const clamp01 = (x) => Math.min(1, Math.max(0, x));
 const ease = (p) => 0.5 - 0.5 * Math.cos(Math.PI * clamp01(p));
-const doshaW = (s) => {
-  const v = Math.max(0, 1 - s / 50), k = Math.max(0, (s - 50) / 50);
-  return { vata: v, pitta: 1 - v - k, kapha: k };
-};
-const dominant = (w) => Object.entries(w).sort((a, b) => b[1] - a[1])[0][0];
 const shuffle = (a) => a.map((x) => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map((p) => p[1]);
-const bar = (label, val, color) =>
-  `<div class="ay-meter"><span>${esc(label)}</span><i><b style="width:${Math.round(val)}%;background:${color}"></b></i><em>${Math.round(val)}</em></div>`;
 
 // opts.anatomyApi: test hook to replace the database/model loaders
 export function mountAyush(root, opts = {}) {
@@ -225,9 +218,9 @@ export function mountAyush(root, opts = {}) {
     renderHud();
   }
 
-  // ======================= Dosha + Kosha tweens, quizzes =======================
-  let doshaGoal = null, koshaGoal = null;
-  const Q = { prakriti: null, kosha: null };
+  // ======================= Kosha tween, quiz =======================
+  let koshaGoal = null;
+  const Q = { kosha: null };
   function goKosha(i) {
     koshaGoal = i;
     S.view("kosha" + i);
@@ -277,7 +270,6 @@ export function mountAyush(root, opts = {}) {
     game = key;
     if (key === "locator") startLocator();
     if (key === "sheath") Q.kosha = null;
-    if (key === "prakriti") Q.prakriti = null;
     if (key === "sync") G.result = null;
     apply();
   }
@@ -303,12 +295,6 @@ export function mountAyush(root, opts = {}) {
     `<div class="ay-chips">${PATTERNS.map(
       (p) => `<button class="ay-chip" data-p="${p.key}" aria-pressed="${p.key === B.pattern.key}">${esc(p.name)} <small>${p.phases.filter(Boolean).join("-")}</small></button>`,
     ).join("")}</div>`;
-  const doshaSlider = () => `<div class="ay-slider dosha">
-      <div class="ay-sl-lab"><span style="color:${DOSHAS.vata.color}">Vata</span><span style="color:${DOSHAS.pitta.color}">Pitta</span><span style="color:${DOSHAS.kapha.color}">Kapha</span></div>
-      <input type="range" id="doshaSl" min="0" max="100" step="0.5" value="${S.state.dosha}" aria-label="Body type from Vata through Pitta to Kapha">
-      <div class="ay-sl-lab sub"><span>Ectomorph</span><span>Mesomorph</span><span>Endomorph</span></div>
-    </div>
-    <div class="ay-seg" role="group" aria-label="View"><button data-in="1" aria-pressed="${S.state.inside}">See inside</button><button data-in="0" aria-pressed="${!S.state.inside}">Solid body</button></div>`;
   const koshaSlider = () => `<div class="ay-slider kosha">
       <input type="range" id="koshaSl" min="0" max="4" step="0.01" value="${S.state.kosha}" aria-label="Pancha Kosha layer, from physical to bliss">
       <div class="ay-steps">${KOSHAS.map((k, i) => `<button data-k="${i}"><b>${i + 1}</b>${esc(k.name)}</button>`).join("")}</div>
@@ -325,13 +311,12 @@ export function mountAyush(root, opts = {}) {
       html = `<div class="ay-controls"><button class="btn secondary small" id="backGames">&larr; All</button><b class="ay-gname">${esc(explorer().name)}</b></div>
         <div class="ay-controls">${
           t === "pranayama" ? patternChips() + `<button class="btn secondary small" id="playBtn">${B.playing ? "Pause" : "Play"}</button>`
-          : t === "dosha" ? doshaSlider()
           : koshaSlider()
         }</div>`;
     } else {
       const g = GAMES.find((x) => x.key === game);
       html = `<div class="ay-controls"><button class="btn secondary small" id="backGames">&larr; All games</button><b class="ay-gname">${esc(g.name)}</b>${
-        game === "sync" ? patternChips() : game === "prakriti" ? doshaSlider() : ""
+        game === "sync" ? patternChips() : ""
       }</div>${game === "hormone" ? `<div class="ay-controls h-bar">${HU.bar()}</div>` : ""}`;
     }
     el.innerHTML = html;
@@ -363,18 +348,6 @@ export function mountAyush(root, opts = {}) {
       game = null;
       apply();
     });
-    if ($("doshaSl"))
-      $("doshaSl").oninput = (e) => {
-        doshaGoal = null;
-        S.state.dosha = +e.target.value;
-      };
-    el.querySelectorAll("[data-in]").forEach(
-      (b) =>
-        (b.onclick = () => {
-          S.state.inside = b.dataset.in === "1";
-          renderBar();
-        }),
-    );
     if ($("koshaSl")) {
       $("koshaSl").oninput = (e) => {
         koshaGoal = null;
@@ -421,14 +394,12 @@ export function mountAyush(root, opts = {}) {
       el.innerHTML = done
         ? `<div class="ay-big"><span>Chakra Locator</span><b>${LOC.score} / ${CHAKRAS.length * 100}</b><small>${LOC.best ? "New best!" : "Final score"}</small></div>`
         : `<div class="ay-big"><span>Chakra ${LOC.i + 1} of ${CHAKRAS.length} &middot; score ${LOC.score}</span><b style="color:${c.color}">${esc(c.name)}</b><small>${esc(c.en)} chakra: click where it sits</small></div>`;
-    } else if (mode === "dosha") {
-      el.innerHTML = `<div class="ay-big"><span id="dType"></span><b id="dName"></b><small id="dBody"></small></div>`;
     } else {
       el.innerHTML = `<div class="ay-big"><span id="kNum"></span><b id="kName"></b><small id="kEn"></small></div>`;
     }
     lastHud = 0;
   }
-  let lastHud = 0, lastKoshaStep = -1, lastDom = "";
+  let lastHud = 0, lastKoshaStep = -1;
   function updateHud(t) {
     if (t - lastHud < 0.08) return;
     lastHud = t;
@@ -460,16 +431,6 @@ export function mountAyush(root, opts = {}) {
         hb.classList.toggle("bad", G.count <= 0 && G.since > 0.4 && G.pressed !== want);
         hb.textContent = want ? "Hold while breathing in" : "Release to breathe out";
       }
-    } else if (mode === "dosha") {
-      const w = doshaW(S.state.dosha), d = dominant(w);
-      if (!$("dName")) return;
-      $("dType").textContent = `${Math.round(w.vata * 100)}% V · ${Math.round(w.pitta * 100)}% P · ${Math.round(w.kapha * 100)}% K`;
-      $("dName").textContent = DOSHAS[d].name;
-      $("dName").style.color = DOSHAS[d].color;
-      $("dBody").textContent = DOSHAS[d].body;
-      if ($("doshaSl") && doshaGoal != null) $("doshaSl").value = S.state.dosha;
-      updateDoshaPanel(w);
-      if (d !== lastDom && explorer()) (lastDom = d), renderPanel();
     } else if (mode === "kosha") {
       const i = Math.round(S.state.kosha), k = KOSHAS[i];
       if (!$("kName")) return;
@@ -504,12 +465,11 @@ export function mountAyush(root, opts = {}) {
     }
     if (explorer()) {
       const t = xt();
-      const main = t === "pranayama" ? learnPranayama() : t === "dosha" ? learnDosha() : learnKosha();
+      const main = t === "pranayama" ? learnPranayama() : learnKosha();
       el.innerHTML = picked ? pickCard() + main : main + pickCard(); // a clicked structure goes on top
-    } else el.innerHTML = { sync: syncPanel, locator: locatorPanel, prakriti: prakritiPanel, sheath: sheathPanel, hormone: HU.panel }[game]();
+    } else el.innerHTML = { sync: syncPanel, locator: locatorPanel, sheath: sheathPanel, hormone: HU.panel }[game]();
     wirePanel();
     if (game === "hormone") HU.wire();
-    if (xt() === "dosha" && explorer()) updateDoshaPanel(doshaW(S.state.dosha));
   }
 
   // ---------- Learn panels ----------
@@ -527,27 +487,6 @@ export function mountAyush(root, opts = {}) {
         The breath runs from the nose down the trachea into both main bronchi. The chakras along the spine light up from root to crown as the lungs reach full capacity.</p>
       <p class="small muted">${esc(B.pattern.name)}: ${esc(B.pattern.note)}</p>
     </section>${chakraList()}`;
-  function learnDosha() {
-    const w = doshaW(S.state.dosha), d = DOSHAS[dominant(w)];
-    return `
-      <section class="ay-card"><h3>Composition</h3><div id="dComp"></div></section>
-      <section class="ay-card">
-        <h3>Agni: digestive fire</h3>
-        <p class="small muted">Particles in the stomach show digestion speed; the glow and rising heat show metabolic heat.</p>
-        <div id="dAgni"></div>
-      </section>
-      <section class="ay-card">
-        <h3 style="color:${d.color}">${esc(d.name)}: ${esc(d.elements)}</h3>
-        <p class="small">${esc(d.body)}. ${esc(d.digestion)}</p>
-        <p class="small"><b>${esc(d.agni)}</b></p>
-        <div class="ay-tags">${d.gunas.map((g) => `<span>${esc(g)}</span>`).join("")}</div>
-      </section>`;
-  }
-  function updateDoshaPanel(w) {
-    const comp = $("dComp"), agni = $("dAgni");
-    if (comp) comp.innerHTML = ["vata", "pitta", "kapha"].map((k) => bar(DOSHAS[k].name, w[k] * 100, DOSHAS[k].color)).join("");
-    if (agni) agni.innerHTML = AGNI_METRICS.map((m) => bar(m.label, m.v * w.vata + m.p * w.pitta + m.k * w.kapha, "linear-gradient(90deg,#6fa2ff,#ff6a2b)")).join("");
-  }
   function learnKosha() {
     const i = Math.round(S.state.kosha), k = KOSHAS[i];
     let extra = "";
@@ -616,10 +555,6 @@ export function mountAyush(root, opts = {}) {
     }
     if (key === "hormone") return HU.best();
     if (key === "locator") return store.get("locatorBest") != null ? `Best ${store.get("locatorBest")} / ${CHAKRAS.length * 100}` : "";
-    if (key === "prakriti") {
-      const p = store.get("prakriti");
-      return p ? `Last: ${Math.round(p.vata)}% V, ${Math.round(p.pitta)}% P, ${Math.round(p.kapha)}% K` : "";
-    }
     return store.get("koshaBest") != null ? `Best ${store.get("koshaBest")}/5` : "";
   }
   const gamesHub = () => `
@@ -667,26 +602,6 @@ export function mountAyush(root, opts = {}) {
     }
     return `<section class="ay-card game"><h3>Chakra Locator</h3>${body}</section>`;
   }
-  function prakritiPanel() {
-    const q = Q.prakriti;
-    if (!q)
-      return `<section class="ay-card game"><h3>Prakriti self-check</h3><p class="small">Answer ${PRAKRITI_QUIZ.length} quick questions and the body morphs to your result.</p>
-        <div class="row"><button class="btn" id="pqStart">Start</button><span class="small muted">${esc(bestText("prakriti"))}</span></div></section>`;
-    if (q.i >= PRAKRITI_QUIZ.length) {
-      const tot = q.score.reduce((a, b) => a + b, 0) || 1;
-      const r = { vata: (100 * q.score[0]) / tot, pitta: (100 * q.score[1]) / tot, kapha: (100 * q.score[2]) / tot };
-      const top = Object.entries(r).sort((a, b) => b[1] - a[1]);
-      const label = top[1][1] >= 30 ? `${DOSHAS[top[0][0]].name}-${DOSHAS[top[1][0]].name}` : DOSHAS[top[0][0]].name;
-      return `<section class="ay-card game"><h3>Your result: ${esc(label)}</h3>
-        ${["vata", "pitta", "kapha"].map((k) => bar(DOSHAS[k].name, r[k], DOSHAS[k].color)).join("")}
-        <p class="small muted">A self-check for learning only. An Ayurveda practitioner assesses prakriti in person.</p>
-        <div class="row"><button class="btn" id="pqStart">Retake</button></div></section>`;
-    }
-    const item = PRAKRITI_QUIZ[q.i];
-    return `<section class="ay-card game"><span class="small muted">Question ${q.i + 1} of ${PRAKRITI_QUIZ.length}</span>
-      <h3>${esc(item.q)}</h3>
-      <div class="ay-opts">${q.order.map((d) => `<button class="btn secondary" data-a="${d}">${esc(item.a[d])}</button>`).join("")}</div></section>`;
-  }
   function sheathPanel() {
     const q = Q.kosha;
     let quiz;
@@ -712,26 +627,6 @@ export function mountAyush(root, opts = {}) {
     });
     on("locNext", nextLocator);
     on("pickClear", () => showPick(null));
-    on("pqStart", () => {
-      Q.prakriti = { i: 0, score: [0, 0, 0], order: shuffle([0, 1, 2]) };
-      renderPanel();
-    });
-    root.querySelectorAll("[data-a]").forEach(
-      (b) =>
-        (b.onclick = () => {
-          const q = Q.prakriti;
-          q.score[+b.dataset.a]++;
-          q.i++;
-          q.order = shuffle([0, 1, 2]);
-          if (q.i >= PRAKRITI_QUIZ.length) {
-            const tot = q.score.reduce((a, x) => a + x, 0) || 1;
-            const [v, p, k] = q.score.map((x) => (100 * x) / tot);
-            store.set("prakriti", { vata: v, pitta: p, kapha: k });
-            doshaGoal = Math.max(0, Math.min(100, (50 * p + 100 * k) / 100)); // 0 = Vata, 50 = Pitta, 100 = Kapha
-          }
-          renderPanel();
-        }),
-    );
     root.querySelectorAll("[data-vy]").forEach(
       (li) =>
         (li.onclick = () => {
@@ -794,10 +689,6 @@ export function mountAyush(root, opts = {}) {
     if (usesBreath() || sceneMode() === "kosha") {
       stepSync(dt);
       stepBreath(dt);
-    }
-    if (doshaGoal != null) {
-      S.state.dosha += (doshaGoal - S.state.dosha) * (1 - Math.exp(-dt * 3));
-      if (Math.abs(doshaGoal - S.state.dosha) < 0.2) (S.state.dosha = doshaGoal), (doshaGoal = null);
     }
     if (koshaGoal != null) {
       S.state.kosha += (koshaGoal - S.state.kosha) * (1 - Math.exp(-dt * 3));
