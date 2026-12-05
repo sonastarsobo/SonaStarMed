@@ -118,6 +118,36 @@ function dosha() {
   </section>`;
 }
 
+// Short notes on the two subtle sheaths (shown as points 4 and 5 of the list)
+const KOSHA_NOTES = [
+  {
+    name: "Vijnanamaya",
+    photo: ["meditation-seated.jpg", "A woman sitting cross-legged on a mat on the beach in meditation",
+      "Meditation, Dharana and Svadhyaya train Buddhi, the discerning intellect of Vijnanamaya.",
+      ["Cohen Van der Velde", "CC BY 2.0", "Meditation_sitting_pose_siddhasana_yoga_Gloria.jpg"]],
+    notes: [
+      "Fourth sheath of human existence.",
+      "Represents intellect and wisdom.",
+      "Associated with Buddhi (intellect).",
+      "Responsible for reasoning, discrimination and decision-making.",
+      "Practices: Meditation, Dharana and Svadhyaya.",
+    ],
+  },
+  {
+    name: "Anandamaya",
+    photo: ["yoga-nidra-savasana.jpg", "A group of people lying on their backs on white sheets in Savasana, the resting pose used for Yoga Nidra",
+      "Yoga Nidra is practised lying in Savasana: deep, conscious relaxation towards the inner peace of Anandamaya.",
+      ["Biswarup Ganguly", "CC BY 3.0", "Savasana_-_International_Day_of_Yoga_Celebration_-_NCSM_-_Kolkata_2017-06-21_2395.JPG"]],
+    notes: [
+      "Fifth and innermost sheath.",
+      "Represents bliss and inner happiness.",
+      "Associated with Ananda (bliss).",
+      "Promotes inner peace, contentment and spiritual awareness.",
+      "Practices: Yoga Nidra, Dhyana and Bhakti Yoga.",
+    ],
+  },
+];
+
 function kosha() {
   return `
   <section class="ay-sec">
@@ -125,13 +155,21 @@ function kosha() {
       <h2>Pancha Kosha: the five sheaths</h2>
       <p>The Taittiriya Upanishad describes a person as five nested sheaths (<b>koshas</b>), from the dense physical body
         outside to the subtlest layer at the centre:</p>
-      <ol class="ay-ol">${KOSHAS.map((k) => `<li><b>${esc(k.name)}</b> <span class="muted">${esc(k.en)}</span><br><small>${esc(k.text)}</small></li>`).join("")}</ol>
+      <ol class="ay-ol">${KOSHAS.slice(0, 3).map((k) => `<li><b>${esc(k.name)}</b> <span class="muted">${esc(k.en)}</span><br><small>${esc(k.text)}</small></li>`).join("")}</ol>
       ${open3d("x-kosha", "Peel the layers in 3D")}
     </div>
     ${photo("yogin-kundalini.jpg", "Traditional Indian painting of a seated yogi with the chakras drawn along the central channel of the body",
       "A traditional painting of the subtle body: a seated yogi with the central channel and chakras. Annamaya is the visible body; the inner sheaths are subtler.",
       credit("unknown artist", "public domain", "Yogin_in_meditation_chakras_kundalini_snake.jpg"), { light: false, tall: true })}
-  </section>
+  </section>${KOSHA_NOTES.map((k, i) => `
+  <section class="ay-sec">
+    <div class="ay-sec-text">
+      <span class="ay-num">${i + 4}</span>
+      <h2>${esc(k.name)} Kosha</h2>
+      <ul class="ay-notes">${k.notes.map((n) => `<li>${esc(n)}</li>`).join("")}</ul>
+    </div>
+    ${photo(k.photo[0], k.photo[1], k.photo[2], credit(...k.photo[3]), { light: false })}
+  </section>`).join("")}
   <section class="ay-sec">
     <div class="ay-sec-text">
       <h2>Pranamaya: the five vayus</h2>
@@ -154,18 +192,6 @@ function kosha() {
     ${photo("limbic-system.png", "Labelled cut-away of the brain showing the limbic system: thalamus, hippocampus, amygdala and cingulate gyrus",
       "The limbic system, where the senses meet emotion and memory. Note the amygdala and the thalamic nuclei.",
       credit("BruceBlaus (Blausen Medical)", "CC BY 3.0", "Blausen_0614_LimbicSystem.png"))}
-  </section>
-  <section class="ay-sec">
-    <div class="ay-sec-text">
-      <h2>Vijnanamaya and Anandamaya</h2>
-      <p><b>Vijnanamaya</b>, the wisdom sheath, is the discerning intellect (<b>buddhi</b>) that judges, decides and witnesses,
-        as distinct from the reacting mind.</p>
-      <p><b>Anandamaya</b>, the bliss sheath, is the innermost layer of deep joy and peace, said to be glimpsed in deep sleep and meditation.</p>
-      <p class="muted small">These sheaths have no anatomical structure; the 3D explorer shows them as light around the head and body.</p>
-    </div>
-    ${photo("meditation-seated.jpg", "A woman sitting cross-legged on a mat on the beach in meditation",
-      "Meditation turns attention inward, from the reacting mind towards the witness (Vijnanamaya) and inner peace (Anandamaya).",
-      credit("Cohen Van der Velde", "CC BY 2.0", "Meditation_sitting_pose_siddhasana_yoga_Gloria.jpg"), { light: false })}
   </section>`;
 }
 

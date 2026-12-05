@@ -763,6 +763,24 @@ kbd {
   flex-direction: column;
   gap: 8px;
 }
+.ay-num {
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  margin-bottom: 8px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  font-size: 13px;
+  font-weight: 600;
+}
+.ay-notes {
+  margin: 0;
+  padding-left: 18px;
+  list-style: disc;
+  color: var(--ink-2);
+  line-height: 1.7;
+}
 .ay-flow {
   display: flex;
   flex-wrap: wrap;
