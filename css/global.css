@@ -351,18 +351,16 @@ nav.top .brand {
 nav.top .brand:hover {
   background: none;
 }
-.logo {
-  display: inline-grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  background: #fff;
-  color: #101014;
-  font-family: var(--display);
-  font-weight: 900;
-  font-size: 16px;
-  flex: none;
+/* SOBO Pal Ayush logo (full lock-up on wide screens, ring mark on phones) */
+nav.top .brand-logo {
+  display: block;
+  height: 44px;
+  width: auto;
+}
+nav.top .brand-mark {
+  display: none;
+  height: 38px;
+  width: auto;
 }
 nav.top .links {
   display: flex;
@@ -541,8 +539,11 @@ body.auth {
   nav.top {
     padding: 0 16px;
   }
-  nav.top .brand .nm {
+  nav.top .brand-logo {
     display: none;
+  }
+  nav.top .brand-mark {
+    display: block;
   }
   nav.top .brand {
     margin-right: 4px;

@@ -4,6 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Launch · SOBO Medical</title>
+    <link rel="icon" type="image/svg+xml" href="assets/brand/sobo-mark-navy.svg" />
     <link rel="stylesheet" href="css/global.css" />
     <style>
       body.launch {
@@ -89,10 +90,10 @@
         text-transform: none;
         color: var(--ink);
       }
-      .rail .brand .logo {
-        width: 26px;
-        height: 26px;
-        font-size: 12px;
+      .rail .brand .rail-logo {
+        display: block;
+        height: 48px;
+        width: auto;
       }
       .status {
         display: inline-flex;
@@ -695,7 +696,7 @@
     <canvas id="ecg" aria-hidden="true"></canvas>
 
     <header class="rail top">
-      <span class="brand"><span class="logo">S</span> SOBO Medical</span>
+      <span class="brand"><img class="rail-logo" src="assets/brand/sobo-pal-ayush-white.svg" alt="SOBO Pal Ayush" width="124" height="48" /></span>
       <span class="status"><i></i><span id="statusTxt">Standby</span></span>
     </header>
 

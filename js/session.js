@@ -189,7 +189,9 @@ export function mountNav(profile, active, { xp = true } = {}) {
   const isStudent = profile.role === "STUDENT";
   const whoInner = `<span class="avatar">${esc(initials)}</span><span class="who-txt"><span class="nm">${esc(profile.name)}</span><span class="sub">${isStudent ? "View profile" : "Teacher &middot; Profile"}</span></span>`;
   nav.innerHTML =
-    `<a class="brand" href="${base}dashboard.html"><span class="logo">S</span><span class="nm">SOBO</span></a>` +
+    `<a class="brand" href="${base}dashboard.html" title="SOBO Pal Ayush · Dashboard">` +
+    `<img class="brand-logo" src="${root("assets/brand/sobo-pal-ayush-white.svg")}" alt="SOBO Pal Ayush" width="114" height="44" />` +
+    `<img class="brand-mark" src="${root("assets/brand/sobo-mark-white.svg")}" alt="" width="44" height="38" aria-hidden="true" /></a>` +
     `<div class="links">${NAV[profile.role]
       .map(
         ([k, label]) =>
