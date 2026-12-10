@@ -1,8 +1,8 @@
 -- =====================================================================================
 -- QUIZ MANIA  (temporary event add-on)  -  REMOVE AFTER THE EVENT
--- Run in the Supabase SQL editor. Deletes every guest, every guest attempt and every
--- Quiz Mania function / policy. The regular app's data (quizzes, questions, students,
--- assessment attempts) is not touched.
+-- Run in the Supabase SQL editor. Deletes every guest, every guest attempt, the event quiz
+-- "Quiz Mania: Anatomy Challenge" with its questions, and every Quiz Mania function / policy.
+-- Everything else in the regular app (other quizzes, questions, students, attempts) is not touched.
 --
 -- Optional first: export the final leaderboard
 --   select * from qm_leaderboard(null, null, 100);
@@ -11,6 +11,12 @@
 --   1. delete the folder  quiz-mania/
 --   2. remove the lines marked  QUIZ-MANIA  in  login.html  and  js/session.js
 -- =====================================================================================
+
+-- The event quiz from seed_quiz.sql and its questions (questions still used by another quiz are kept).
+delete from public.quizzes where title = 'Quiz Mania: Anatomy Challenge';
+delete from public.questions q
+ where 'quiz-mania' = any(q.tags)
+   and not exists (select 1 from public.quiz_questions qq where qq.question_id = q.id);
 
 do $$
 declare f record;
