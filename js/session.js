@@ -113,6 +113,7 @@ const NAV = {
     ["assessment", "Assessment"],
     ["history", "History"],
     ["ayush", "AYUSH"],
+    ["../quiz-mania/index", "Quiz Mania"], // QUIZ-MANIA (event) - remove after the event
   ],
   ADMIN: [
     ["dashboard", "Dashboard"],
@@ -123,6 +124,7 @@ const NAV = {
     ["attempts", "Attempts"],
     ["reports", "Reports"],
     ["ayush", "AYUSH"],
+    ["../quiz-mania/leaderboard", "Quiz Mania"], // QUIZ-MANIA (event) - remove after the event
   ],
 };
 // ---------- level / XP pill in the top bar (students only) ----------

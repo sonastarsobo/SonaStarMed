@@ -1,0 +1,26 @@
+<!doctype html>
+<!-- QUIZ MANIA (temporary event add-on): big-screen leaderboard, refreshes every 15 s, no sign-in needed. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Quiz Mania · Leaderboard</title>
+    <link rel="icon" type="image/svg+xml" href="../assets/brand/sobo-mark-navy.svg" />
+    <link rel="stylesheet" href="../css/global.css" />
+    <link rel="stylesheet" href="../css/dashboard.css" />
+    <link rel="stylesheet" href="../css/assessment.css" />
+    <link rel="stylesheet" href="qm.css" />
+  </head>
+  <body class="qm-stage">
+    <header class="qm-stage-head">
+      <img src="../assets/brand/sobo-pal-ayush-white.svg" alt="SOBO Pal Ayush" width="140" height="54" />
+      <div><span class="qm-eyebrow">Live event</span><h1>Quiz <em>Mania</em></h1></div>
+      <a class="btn" href="index.html">Join the game &rarr;</a>
+    </header>
+    <section class="card" id="board"></section>
+    <script type="module">
+      import { initBoardPage } from "./qm.js";
+      initBoardPage();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,150 @@
+/* QUIZ MANIA (temporary event add-on). Delete with the quiz-mania/ folder. */
+.qm-eyebrow {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--brand);
+  margin-bottom: 4px;
+}
+.qm-codechip {
+  display: inline-block;
+  padding: 1px 7px;
+  border-radius: 6px;
+  background: var(--brand-soft);
+  color: var(--brand);
+  font: 600 0.78em/1.5 var(--mono);
+  letter-spacing: 0.04em;
+  vertical-align: middle;
+}
+/* the big player code on the join page */
+.qm-code {
+  margin: 18px 0 10px;
+  padding: 18px;
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--r-sm);
+  text-align: center;
+  background: var(--card-2);
+}
+.qm-code span {
+  display: block;
+  font-size: 13px;
+  color: var(--muted);
+}
+.qm-code b {
+  display: block;
+  font: 700 46px/1.1 var(--mono);
+  letter-spacing: 0.08em;
+  background: var(--grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.qm-tabs {
+  margin: 22px 0 16px;
+}
+#nav .who {
+  cursor: default;
+}
+#qmLeave {
+  margin-left: 10px;
+}
+/* result */
+.qm-result h1 {
+  margin: 2px 0 10px;
+}
+.qm-score {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+.qm-score b {
+  font: 700 56px/1 var(--display);
+}
+.qm-score.ok b {
+  color: var(--ok);
+}
+.qm-score span {
+  color: var(--muted);
+}
+.qm-review {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.qm-review li {
+  display: flex;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+}
+.qm-mark {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  font-weight: 700;
+}
+.qm-review li.ok .qm-mark {
+  background: rgba(61, 220, 151, 0.15);
+  color: var(--ok);
+}
+.qm-review li.mid .qm-mark {
+  background: rgba(255, 197, 77, 0.15);
+  color: var(--warn);
+}
+.qm-review li.bad .qm-mark {
+  background: rgba(255, 107, 107, 0.15);
+  color: var(--err);
+}
+.qm-expl {
+  margin: 6px 0 0;
+  color: var(--ink-2);
+}
+/* projector leaderboard */
+body.qm-stage {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 28px 24px 60px;
+}
+.qm-stage-head {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  margin-bottom: 20px;
+}
+.qm-stage-head > div {
+  flex: 1;
+}
+.qm-stage-head h1 {
+  margin: 0;
+  font-size: clamp(32px, 5vw, 56px);
+}
+.qm-stage-head h1 em {
+  font-style: normal;
+  background: var(--grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.qm-stage .lb-row {
+  font-size: 1.15rem;
+}
+.qm-stage .lb-val {
+  font-size: 1.6rem;
+}
+@media (max-width: 640px) {
+  .qm-stage-head img {
+    display: none;
+  }
+  #qmLeave {
+    margin-left: 4px;
+  }
+}
